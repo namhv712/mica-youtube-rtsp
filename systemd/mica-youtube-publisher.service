@@ -1,0 +1,13 @@
+[Unit]
+Description=YouTube live publisher
+After=mica-youtube-rtsp.service
+PartOf=mica-youtube-rtsp.service
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=%h/.config/mica-youtube-rtsp/publisher.env
+ExecStart=%h/.local/share/mica-youtube-rtsp/publish.sh
+Restart=always
+RestartSec=12s
+TimeoutStopSec=8s
+NoNewPrivileges=yes
